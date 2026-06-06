@@ -1,0 +1,123 @@
+/* CSS Variables for Library Management System */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Color Palette - Light Mode Default */
+    --primary-hsl: 250, 84%, 54%;
+    --primary: hsl(var(--primary-hsl));
+    --primary-hover: hsl(250, 84%, 48%);
+    --primary-light: hsl(250, 84%, 95%);
+    --primary-glow: rgba(99, 102, 241, 0.15);
+
+    --secondary-hsl: 320, 80%, 55%;
+    --secondary: hsl(var(--secondary-hsl));
+    --secondary-hover: hsl(320, 80%, 48%);
+    --secondary-light: hsl(320, 80%, 95%);
+    
+    --success-hsl: 142, 72%, 29%;
+    --success: hsl(var(--success-hsl));
+    --success-light: hsl(142, 72%, 95%);
+    --success-glow: rgba(16, 185, 129, 0.15);
+    
+    --warning-hsl: 37, 90%, 50%;
+    --warning: hsl(var(--warning-hsl));
+    --warning-light: hsl(37, 90%, 95%);
+
+    --danger-hsl: 346, 84%, 61%;
+    --danger: hsl(var(--danger-hsl));
+    --danger-light: hsl(346, 84%, 95%);
+    --danger-glow: rgba(239, 68, 68, 0.15);
+
+    --info-hsl: 200, 80%, 45%;
+    --info: hsl(var(--info-hsl));
+    --info-light: hsl(200, 80%, 95%);
+
+    /* Backgrounds and Panels */
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-sidebar: #0f172a;
+    --border-color: #e2e8f0;
+    --border-focus: var(--primary);
+    
+    /* Text Colors */
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --text-on-primary: #ffffff;
+    --text-on-sidebar: #94a3b8;
+    --text-on-sidebar-active: #ffffff;
+
+    /* Interface Elements */
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 80px;
+    --header-height: 80px;
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 20px;
+    --border-radius-pill: 9999px;
+
+    /* Shadows & Transitions */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.03);
+    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.05), 0 10px 10px -5px rgba(0,0,0,0.02);
+    --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.15);
+    
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Typography */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+[data-theme="dark"] {
+    /* Color Palette - Dark Mode overrides */
+    --primary-hsl: 250, 84%, 64%;
+    --primary: hsl(var(--primary-hsl));
+    --primary-hover: hsl(250, 84%, 70%);
+    --primary-light: rgba(99, 102, 241, 0.15);
+    --primary-glow: rgba(129, 140, 248, 0.25);
+
+    --secondary-hsl: 320, 80%, 65%;
+    --secondary: hsl(var(--secondary-hsl));
+    --secondary-hover: hsl(320, 80%, 70%);
+    --secondary-light: rgba(236, 72, 153, 0.15);
+    
+    --success-hsl: 142, 69%, 58%;
+    --success: hsl(var(--success-hsl));
+    --success-light: rgba(16, 185, 129, 0.15);
+    
+    --warning-hsl: 37, 90%, 60%;
+    --warning: hsl(var(--warning-hsl));
+    --warning-light: rgba(245, 158, 11, 0.15);
+
+    --danger-hsl: 346, 84%, 65%;
+    --danger: hsl(var(--danger-hsl));
+    --danger-light: rgba(239, 68, 68, 0.15);
+    --danger-glow: rgba(239, 68, 68, 0.25);
+
+    --info-hsl: 200, 80%, 55%;
+    --info: hsl(var(--info-hsl));
+    --info-light: rgba(14, 165, 233, 0.15);
+
+    /* Backgrounds and Panels */
+    --bg-main: #0b0f19;
+    --bg-card: #151c2c;
+    --bg-sidebar: #090d16;
+    --border-color: #242f49;
+    
+    /* Text Colors */
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-on-primary: #090d16;
+    --text-on-sidebar: #64748b;
+    --text-on-sidebar-active: #f1f5f9;
+
+    /* Shadows & Transitions */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.2), 0 2px 4px -1px rgba(0,0,0,0.15);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.25), 0 4px 6px -2px rgba(0,0,0,0.2);
+    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.3), 0 10px 10px -5px rgba(0,0,0,0.25);
+    --shadow-glow: 0 0 25px rgba(129, 140, 248, 0.15);
+}

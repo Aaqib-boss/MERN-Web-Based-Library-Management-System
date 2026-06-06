@@ -1,0 +1,88 @@
+{
+  "libraryName": "Apex Library",
+  "address": "25st Lazarus road, Periyamulla, Negombo",
+  "phone": "+94 774311051",
+  "email": "apex@library.com",
+  "fineRatePerDay": 500,
+  "maxActiveLoans": 5,
+  "loanDurationDays": 14,
+  "is2FAEnforcedForStaff": true,
+  "isSelfRegistrationEnabled": true,
+  "isBruteForceLimiterEnabled": true,
+  "isLoanLimitEnforced": true,
+  "description": "Your premium neighborhood knowledge hub and archive center.",
+  "whatsappUrl": "https://www.whatsapp.com",
+  "instagramUrl": "https://www.instagram.com",
+  "twitterUrl": "https://x.com",
+  "facebookUrl": "https://www.facebook.com",
+  "branches": "Colombo\nWattala\nNegombo\nJaffna\nKandy",
+  "workingHours": "Mon - Sat: 8:00 AM – 6:00 PM\nSunday: Closed",
+  "mapEmbedUrl": "https://www.google.com/maps/search/25st+Lazarus+road,+Periyamulla,+Negombo/@7.228607,79.8376848,15z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MDUyNy4wIKXMDSoASAFQAw%3D%3D",
+  "customSocialLinks": [],
+  "features": [
+    {
+      "id": "2fa",
+      "key": "is2FAEnforcedForStaff",
+      "name": "Staff Two-Factor Authentication (2FA)",
+      "description": "Require staff to enter a simulated 6-digit OTP code sent to their alerts inbox upon login.",
+      "enabled": true,
+      "isSystem": true
+    },
+    {
+      "id": "registration",
+      "key": "isSelfRegistrationEnabled",
+      "name": "Allow Member Self-Registration",
+      "description": "Show registration forms and allow new members to self-register accounts on the login portal.",
+      "enabled": true,
+      "isSystem": true
+    },
+    {
+      "id": "lockout",
+      "key": "isBruteForceLimiterEnabled",
+      "name": "Enforce Brute-Force Password Lockout",
+      "description": "Automatically lock accounts for 15 minutes after 10 consecutive failed login attempts.",
+      "enabled": true,
+      "isSystem": true
+    },
+    {
+      "id": "loan_limit",
+      "key": "isLoanLimitEnforced",
+      "name": "Enforce Member Book Loan Limits",
+      "description": "Strictly prevent checkout transactions if a member has reached the maximum active loan capacity.",
+      "enabled": true,
+      "isSystem": true
+    },
+    {
+      "id": "reviews",
+      "key": "isReviewsEnabled",
+      "name": "Book Ratings & Reviews",
+      "description": "Allow library members to rate and review books from the catalog.",
+      "enabled": true,
+      "isSystem": false
+    },
+    {
+      "id": "ebooks",
+      "key": "isEbooksEnabled",
+      "name": "Digital eBook Previews",
+      "description": "Allow library members to view digital previews of book chapters.",
+      "enabled": true,
+      "isSystem": false
+    },
+    {
+      "id": "rooms",
+      "key": "isRoomsEnabled",
+      "name": "Study Room booking",
+      "description": "Allow library members to book study spaces and computer desks online.",
+      "enabled": true,
+      "isSystem": false
+    },
+    {
+      "id": "fines",
+      "key": "isFinesEnabled",
+      "name": "Online Late Fee Payment",
+      "description": "Allow members to pay off accumulated fines using simulated payment cards.",
+      "enabled": true,
+      "isSystem": false
+    }
+  ]
+}

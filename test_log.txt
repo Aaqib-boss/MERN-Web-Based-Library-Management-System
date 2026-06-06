@@ -1,0 +1,61 @@
+Launching headless Chrome...
+Connecting to Page via WebSocket: ws://127.0.0.1:9222/devtools/page/D34002972DAEE0FD0E145717CF6E7C81
+Navigating to http://127.0.0.1:8765...
+FOUND TARGET CONTEXT ID: 1
+PAGE LOAD EVENT FIRED!
+Waiting 1 second after load...
+Resetting state in browser...
+NEW CONTEXT ID: 2
+Clicking Demo Librarian Admin button...
+Checking Admin Profile DOM state...
+Logging out and submitting registration form...
+Checking Member Profile and Dashboard visibility state...
+BROWSER CONSOLE: Attempting Open Library fallback lookup for: 9780132350884
+RECEIVED MSG FOR ID 5: {
+  "id": 5,
+  "result": {
+    "result": {
+      "type": "string",
+      "value": "Demo admin button clicked"
+    }
+  }
+}
+RECEIVED MSG FOR ID 6: {
+  "id": 6,
+  "result": {
+    "result": {
+      "type": "object",
+      "value": {
+        "nameVal": "Library Admin",
+        "emailVal": "admin@library.com",
+        "printBtnVisible": true,
+        "adminSectionStyle": "block",
+        "memberSectionStyle": "none"
+      }
+    }
+  }
+}
+RECEIVED MSG FOR ID 7: {
+  "id": 7,
+  "result": {
+    "result": {
+      "type": "string",
+      "value": "Register submitted"
+    }
+  }
+}
+RECEIVED MSG FOR ID 8: {
+  "id": 8,
+  "result": {
+    "result": {
+      "type": "object",
+      "value": {
+        "nameVal": "Alice Wonder",
+        "emailVal": "alice@wonder.com",
+        "adminSectionStyle": "none",
+        "memberSectionStyle": "block"
+      }
+    }
+  }
+}
+Terminating Chrome...

@@ -1,0 +1,423 @@
+{
+  "backupDate": "2026-05-29T20:08:44.750Z",
+  "backupBy": "Library Admin",
+  "settings": {
+    "libraryName": "Apex Library",
+    "address": "123 Library St, Cityville",
+    "phone": "+1 (555) 123-4567",
+    "email": "info@apexlibrary.com",
+    "fineRatePerDay": 1,
+    "maxActiveLoans": 5,
+    "loanDurationDays": 14,
+    "is2FAEnforcedForStaff": true
+  },
+  "users": [
+    {
+      "_id": "6a19d5501075253ee207c8b6",
+      "name": "Library Admin",
+      "email": "admin@library.com",
+      "password": "$2b$10$NMIljHjmmbXXMvECJvLEI.UC19pqSNbLG5NyuUE4O5F2wVovs5.fS",
+      "role": "admin",
+      "phone": "1234567890",
+      "address": "Central Admin Office, Gate 1",
+      "status": "active",
+      "avatar": "",
+      "loginAttempts": 0,
+      "is2FAEnabled": false,
+      "joinDate": "2026-05-29T18:05:04.340Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19d5501075253ee207c8b7",
+      "name": "System Librarian",
+      "email": "librarian@library.com",
+      "password": "$2b$10$tulBNCpc7v82wyFa0OiJ2.fdRwK1XlUfHpvj1Vk9dx8.D56z01GJq",
+      "role": "librarian",
+      "phone": "9876543210",
+      "address": "Circulation Desk, Level 2",
+      "status": "active",
+      "avatar": "",
+      "loginAttempts": 0,
+      "is2FAEnabled": false,
+      "joinDate": "2026-05-29T18:05:04.498Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19d5501075253ee207c8b8",
+      "name": "John Doe",
+      "email": "john.doe@email.com",
+      "password": "$2b$10$V9q7NDjZQnK9y2R1KKRCUu9cCy1CRW1EslaTgNqudVTPTio9quvZq",
+      "role": "member",
+      "phone": "5554443322",
+      "address": "456 Elm St, Cityville",
+      "status": "active",
+      "avatar": "",
+      "loginAttempts": 0,
+      "is2FAEnabled": false,
+      "joinDate": "2026-05-29T18:05:04.613Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19da6e274be631d16349ad",
+      "name": "Mohamed Aaqib",
+      "email": "test2@gmail.com",
+      "password": "$2b$10$qBbAsVKDuF1PXLiU3Vme6uWHozjuA8lgjC/QaBS5/wWj.hLQihwBC",
+      "role": "member",
+      "phone": "0774311051",
+      "address": "Negombo",
+      "status": "active",
+      "avatar": "",
+      "loginAttempts": 1,
+      "is2FAEnabled": false,
+      "joinDate": "2026-05-29T18:26:54.669Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19ed517a8e43e4498cd840",
+      "name": "Mohamed Aaqib",
+      "email": "test@gmail.com",
+      "password": "$2b$10$7e5yMsSboEyyGZi14WUP1er5nPOAeZxLGG5rABCTSYWI5dw6JgA.y",
+      "role": "member",
+      "phone": "0774311051",
+      "address": "Negombo",
+      "status": "active",
+      "avatar": "",
+      "loginAttempts": 0,
+      "is2FAEnabled": false,
+      "joinDate": "2026-05-29T19:47:29.303Z",
+      "__v": 0
+    }
+  ],
+  "books": [
+    {
+      "_id": "6a19d5501075253ee207c8b9",
+      "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+      "author": "Robert C. Martin",
+      "category": "Technology",
+      "isbn": "9780132350884",
+      "quantity": 5,
+      "availableCopies": 5,
+      "rackNumber": "T-102",
+      "coverUrl": "https://images-na.ssl-images-amazon.com/images/I/41xShZ1M9mL._SX376_BO1,204,203,200_.jpg",
+      "description": "Even bad code can function. But if code isn't clean, it can bring a development organization to its knees. Every year, countless hours and significant resources are lost because of poorly written code. But it doesn't have to be that way.",
+      "__v": 0
+    },
+    {
+      "_id": "6a19d5501075253ee207c8ba",
+      "title": "Introduction to Algorithms, 3rd Edition",
+      "author": "Thomas H. Cormen",
+      "category": "Technology",
+      "isbn": "9780262033848",
+      "quantity": 3,
+      "availableCopies": 3,
+      "rackNumber": "T-108",
+      "coverUrl": "https://images-na.ssl-images-amazon.com/images/I/41vOebIwcGL._SX385_BO1,204,203,200_.jpg",
+      "description": "Some books on algorithms are rigorous but incomplete; others cover masses of material but lack rigor. Introduction to Algorithms uniquely combines rigor and comprehensiveness. The book covers a broad range of algorithms in depth.",
+      "__v": 0
+    },
+    {
+      "_id": "6a19d5501075253ee207c8bb",
+      "title": "Design Patterns: Elements of Reusable Object-Oriented Software",
+      "author": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+      "category": "Technology",
+      "isbn": "9780201633610",
+      "quantity": 4,
+      "availableCopies": 4,
+      "rackNumber": "T-104",
+      "coverUrl": "https://images-na.ssl-images-amazon.com/images/I/51szD9HC9pL._SX395_BO1,204,203,200_.jpg",
+      "description": "These four legendary authors present a catalog of simple and succinct solutions to commonly occurring design problems. Previously undocumented, these patterns allow designers to create more flexible, elegant, and ultimate reusable designs.",
+      "__v": 0
+    },
+    {
+      "_id": "6a19d5501075253ee207c8bc",
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien",
+      "category": "Fantasy",
+      "isbn": "9780007440832",
+      "quantity": 6,
+      "availableCopies": 6,
+      "rackNumber": "F-201",
+      "coverUrl": "https://images-na.ssl-images-amazon.com/images/I/51w+S-+8eLL._SY344_BO1,204,203,200_.jpg",
+      "description": "Written for J.R.R. Tolkien's own children, The Hobbit met with instant critical acclaim when it was first published in 1937. Bilbo Baggins is a hobbit who enjoys a comfortable, unambitious life, rarely traveling any further than his hobbit-hole.",
+      "__v": 0
+    },
+    {
+      "_id": "6a19d5501075253ee207c8bd",
+      "title": "A Brief History of Time",
+      "author": "Stephen Hawking",
+      "category": "Science",
+      "isbn": "9780553380163",
+      "quantity": 3,
+      "availableCopies": 3,
+      "rackNumber": "S-304",
+      "coverUrl": "https://images-na.ssl-images-amazon.com/images/I/51+nU1-4-2L._SX304_BO1,204,203,200_.jpg",
+      "description": "A landmark volume in science writing by one of the great minds of our time, Stephen Hawking's book explores the most profound questions at the heart of the cosmos.",
+      "__v": 0
+    }
+  ],
+  "loans": [],
+  "reservations": [],
+  "notifications": [
+    {
+      "_id": "6a19da6e274be631d16349ae",
+      "userId": "6a19da6e274be631d16349ad",
+      "subject": "Welcome to Apex Library!",
+      "message": "Dear Mohamed Aaqib, your library account has been successfully created. Your Member ID is 6a19da6e274be631d16349ad. Please log in to start browsing books.",
+      "readStatus": false,
+      "date": "2026-05-29T18:26:54.932Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19db1d274be631d16349b1",
+      "userId": "6a19d5501075253ee207c8b6",
+      "subject": "🔒 Simulated 2FA Security Code",
+      "message": "Your library session verification code is: 985285. This code is valid for 5 minutes.",
+      "readStatus": false,
+      "date": "2026-05-29T18:29:49.654Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19dfd4274be631d16349b5",
+      "userId": "6a19d5501075253ee207c8b6",
+      "subject": "🔒 Simulated 2FA Security Code",
+      "message": "Your library session verification code is: 922837. This code is valid for 5 minutes.",
+      "readStatus": false,
+      "date": "2026-05-29T18:49:56.490Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19e6397a8e43e4498cd838",
+      "userId": "6a19d5501075253ee207c8b6",
+      "subject": "🔒 Simulated 2FA Security Code",
+      "message": "Your library session verification code is: 477155. This code is valid for 5 minutes.",
+      "readStatus": false,
+      "date": "2026-05-29T19:17:13.494Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19ec107a8e43e4498cd83a",
+      "userId": "6a19d5501075253ee207c8b6",
+      "subject": "🔒 Simulated 2FA Security Code",
+      "message": "Your library session verification code is: 879261. This code is valid for 5 minutes.",
+      "readStatus": false,
+      "date": "2026-05-29T19:42:08.491Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19ec647a8e43e4498cd83c",
+      "userId": "6a19d5501075253ee207c8b6",
+      "subject": "🔒 Simulated 2FA Security Code",
+      "message": "Your library session verification code is: 284890. This code is valid for 5 minutes.",
+      "readStatus": false,
+      "date": "2026-05-29T19:43:32.507Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19ecb57a8e43e4498cd83e",
+      "userId": "6a19d5501075253ee207c8b6",
+      "subject": "🔑 Password Reset Request",
+      "message": "You requested a password reset. Your verification code is: 595914. Use this code or click the reset link in your portal to update your credentials. This code expires in 15 minutes.",
+      "readStatus": false,
+      "date": "2026-05-29T19:44:53.859Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19ed517a8e43e4498cd841",
+      "userId": "6a19ed517a8e43e4498cd840",
+      "subject": "Welcome to Apex Library!",
+      "message": "Dear Mohamed Aaqib, your library account has been successfully created. Your Member ID is 6a19ed517a8e43e4498cd840. Please log in to start browsing books.",
+      "readStatus": false,
+      "date": "2026-05-29T19:47:29.452Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19eec8e2c122f090be855d",
+      "userId": "6a19d5501075253ee207c8b6",
+      "subject": "🔒 Simulated 2FA Security Code",
+      "message": "Your library session verification code is: 583790. This code is valid for 5 minutes.",
+      "readStatus": false,
+      "date": "2026-05-29T19:53:44.504Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19f131e2c122f090be855f",
+      "userId": "6a19d5501075253ee207c8b6",
+      "subject": "🔒 Simulated 2FA Security Code",
+      "message": "Your library session verification code is: 237097. This code is valid for 5 minutes.",
+      "readStatus": false,
+      "date": "2026-05-29T20:04:01.544Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19f228e2c122f090be8562",
+      "userId": "6a19d5501075253ee207c8b6",
+      "subject": "🔒 Simulated 2FA Security Code",
+      "message": "Your library session verification code is: 184214. This code is valid for 5 minutes.",
+      "readStatus": false,
+      "date": "2026-05-29T20:08:08.902Z",
+      "__v": 0
+    }
+  ],
+  "auditLogs": [
+    {
+      "_id": "6a19da6e274be631d16349af",
+      "userId": "6a19da6e274be631d16349ad",
+      "userName": "Mohamed Aaqib",
+      "userEmail": "test2@gmail.com",
+      "action": "USER_REGISTER",
+      "details": "Registered new account with role: member",
+      "timestamp": "2026-05-29T18:26:54.939Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19da98274be631d16349b0",
+      "userId": "6a19da6e274be631d16349ad",
+      "userName": "Mohamed Aaqib",
+      "userEmail": "test2@gmail.com",
+      "action": "USER_LOGIN",
+      "details": "Logged in successfully from member portal",
+      "timestamp": "2026-05-29T18:27:36.659Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19db1d274be631d16349b2",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "LOGIN_2FA_SENT",
+      "details": "Admin/Librarian login initiated; 2FA code sent to simulated inbox",
+      "timestamp": "2026-05-29T18:29:49.667Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19db4f274be631d16349b3",
+      "userId": "6a19da6e274be631d16349ad",
+      "userName": "Mohamed Aaqib",
+      "userEmail": "test2@gmail.com",
+      "action": "USER_LOGIN",
+      "details": "Logged in successfully from member portal",
+      "timestamp": "2026-05-29T18:30:39.097Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19dcb4274be631d16349b4",
+      "userId": "6a19da6e274be631d16349ad",
+      "userName": "Mohamed Aaqib",
+      "userEmail": "test2@gmail.com",
+      "action": "USER_LOGIN",
+      "details": "Logged in successfully from member portal",
+      "timestamp": "2026-05-29T18:36:36.520Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19dfd4274be631d16349b6",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "LOGIN_2FA_SENT",
+      "details": "Admin/Librarian login initiated; 2FA code sent to simulated inbox",
+      "timestamp": "2026-05-29T18:49:56.507Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19e6397a8e43e4498cd839",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "LOGIN_2FA_SENT",
+      "details": "Admin/Librarian login initiated; 2FA code sent to simulated inbox",
+      "timestamp": "2026-05-29T19:17:13.508Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19ec107a8e43e4498cd83b",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "LOGIN_2FA_SENT",
+      "details": "Admin/Librarian login initiated; 2FA code sent to simulated inbox",
+      "timestamp": "2026-05-29T19:42:08.502Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19ec647a8e43e4498cd83d",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "LOGIN_2FA_SENT",
+      "details": "Admin/Librarian login initiated; 2FA code sent to simulated inbox",
+      "timestamp": "2026-05-29T19:43:32.519Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19ecb57a8e43e4498cd83f",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "FORGOT_PASSWORD_REQUEST",
+      "details": "Password reset code generated and sent to simulated inbox",
+      "timestamp": "2026-05-29T19:44:53.866Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19ed517a8e43e4498cd842",
+      "userId": "6a19ed517a8e43e4498cd840",
+      "userName": "Mohamed Aaqib",
+      "userEmail": "test@gmail.com",
+      "action": "USER_REGISTER",
+      "details": "Registered new account with role: member",
+      "timestamp": "2026-05-29T19:47:29.456Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19eec8e2c122f090be855e",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "LOGIN_2FA_SENT",
+      "details": "Admin/Librarian login initiated; 2FA code sent to simulated inbox",
+      "timestamp": "2026-05-29T19:53:44.526Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19f131e2c122f090be8560",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "LOGIN_2FA_SENT",
+      "details": "Admin/Librarian login initiated; 2FA code sent to simulated inbox",
+      "timestamp": "2026-05-29T20:04:01.561Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19f144e2c122f090be8561",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "LOGIN_SUCCESS_2FA",
+      "details": "Admin/Librarian session authenticated via 2FA",
+      "timestamp": "2026-05-29T20:04:20.898Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19f228e2c122f090be8563",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "LOGIN_2FA_SENT",
+      "details": "Admin/Librarian login initiated; 2FA code sent to simulated inbox",
+      "timestamp": "2026-05-29T20:08:08.911Z",
+      "__v": 0
+    },
+    {
+      "_id": "6a19f23be2c122f090be8564",
+      "userId": "6a19d5501075253ee207c8b6",
+      "userName": "Library Admin",
+      "userEmail": "admin@library.com",
+      "action": "LOGIN_SUCCESS_2FA",
+      "details": "Admin/Librarian session authenticated via 2FA",
+      "timestamp": "2026-05-29T20:08:27.831Z",
+      "__v": 0
+    }
+  ]
+}

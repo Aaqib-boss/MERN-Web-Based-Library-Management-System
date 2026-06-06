@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Apex Library Management System - A complete, modern, web-based catalog, issuing, returning, and member management portal with live Google Books covers, automatic overdue fee calculations, and simulated emails.">
+    <title>Apex Library Management System</title>
+    
+    <!-- CSS Style Imports -->
+    <link rel="stylesheet" href="css/styles.css?v=1.3">
+    <link rel="stylesheet" href="css/extra.css?v=1.3">
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- 1. AUTHENTICATION & WELCOME SCREEN          -->
+    <!-- ========================================== -->
+    <div class="auth-split-wrapper" id="auth-container">
+        <!-- Left brand panel -->
+        <div class="auth-left-brand">
+            <div class="auth-brand-overlay"></div>
+            <div class="auth-brand-content">
+                <div class="brand-logo-large">A</div>
+                <h1 class="brand-title-large">Apex Library System</h1>
+                <p class="brand-tagline" id="brand-tagline">"Where knowledge meets innovation."</p>
+                <div class="brand-features-list">
+                    <div class="brand-feature">📊 Real-Time Operations Management</div>
+                    <div class="brand-feature">🔒 Multi-Role Access Control</div>
+                    <div class="brand-feature">⏳ Overdue Recalculation Engine</div>
+                    <div class="brand-feature">📖 Live Catalog Syncing</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right form portal -->
+        <div class="auth-right-portal">
+            <!-- 1. MEMBER LOGIN CARD -->
+        <div class="auth-card active" id="card-member-login">
+            <div class="auth-header-gradient-pink">
+                <div class="auth-header-icon">📖</div>
+                <h2 class="auth-header-title">Member Portal</h2>
+                <h3 class="auth-header-subtitle">Library Management System</h3>
+            </div>
+            <div class="auth-body-content">
+                <form id="form-login-member" novalidate>
+                    <div class="form-group">
+                        <label class="form-label-pink" for="login-mem-email">✉ Email Address</label>
+                        <input type="email" name="email" id="login-mem-email" class="auth-input" placeholder="member@library.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-pink" for="login-mem-password">🔑 Password</label>
+                        <div class="auth-input-wrapper">
+                            <input type="password" name="password" id="login-mem-password" class="auth-input" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle-eye" id="toggle-mem-pass" onclick="togglePasswordVisibility('login-mem-password', 'toggle-mem-pass')">👁</button>
+                        </div>
+                    </div>
+                    <div class="remember-me-group">
+                        <label class="remember-checkbox-label">
+                            <input type="checkbox" name="rememberMe" id="login-mem-remember">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-pink" style="margin-top: 10px;">➜ Sign In</button>
+                </form>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="#" class="forgot-password-link-pink" onclick="toggleAuthTab('reset-step1')">❓ Forgot Password?</a>
+                </div>
+                
+                <div class="auth-divider">New member?</div>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button type="button" class="btn-outline-pink" onclick="toggleAuthTab('register')">👤 Create Member Account</button>
+                    <button type="button" class="btn-outline-pink" onclick="toggleAuthTab('login-librarian')">🛡 Admin Login</button>
+                </div>
+                
+                <div class="auth-card-footer">
+                    <span>🔒 Secure Login • Protected by SSL</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. LIBRARIAN LOGIN CARD -->
+        <div class="auth-card" id="card-librarian-login" style="display: none;">
+            <div class="auth-header-gradient-indigo">
+                <div class="auth-header-icon">🔒</div>
+                <h2 class="auth-header-title">Admin Portal</h2>
+                <h3 class="auth-header-subtitle">Library Management System</h3>
+            </div>
+            <div class="auth-body-content">
+                <form id="form-login-librarian" novalidate>
+                    <div class="form-group">
+                        <label class="form-label-indigo" for="login-lib-email">✉ Email Address</label>
+                        <input type="email" name="email" id="login-lib-email" class="auth-input" placeholder="admin@library.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-indigo" for="login-lib-password">🔑 Password</label>
+                        <div class="auth-input-wrapper">
+                            <input type="password" name="password" id="login-lib-password" class="auth-input" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle-eye" id="toggle-lib-pass" onclick="togglePasswordVisibility('login-lib-password', 'toggle-lib-pass')">👁</button>
+                        </div>
+                    </div>
+                    <div class="remember-me-group">
+                        <label class="remember-checkbox-label">
+                            <input type="checkbox" name="rememberMe" id="login-lib-remember">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-indigo" style="margin-top: 10px;">➜ Sign In</button>
+                </form>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="#" class="forgot-password-link-indigo" onclick="toggleAuthTab('reset-step1')">❓ Forgot Password?</a>
+                </div>
+                
+                <div class="auth-divider">New to the system?</div>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button type="button" class="btn-outline-indigo" onclick="toggleAuthTab('register')">👤 Create Admin Account</button>
+                    <button type="button" class="btn-outline-indigo" onclick="toggleAuthTab('login-member')">👥 Member Login</button>
+                </div>
+                
+                <div class="auth-card-footer">
+                    <span>🔒 Secure Login • Protected by SSL</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. MEMBER REGISTRATION CARD -->
+        <div class="auth-card" id="card-register-member" style="display: none;">
+            <div class="auth-header-gradient-pink">
+                <div class="auth-header-icon">📖</div>
+                <h2 class="auth-header-title">Register New Member</h2>
+                <h3 class="auth-header-subtitle">Join Our Library Family</h3>
+            </div>
+            <div class="auth-body-content">
+                <form id="form-register" novalidate>
+                    <div class="form-row-2col">
+                        <div class="form-group">
+                            <label class="form-label-pink" for="register-name">👤 Full Name</label>
+                            <input type="text" name="name" id="register-name" class="auth-input" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label-pink" for="register-phone">📞 Contact Number</label>
+                            <input type="text" name="phone" id="register-phone" class="auth-input" placeholder="1234567890" required>
+                            <span class="form-subtitle-helper">Must be exactly 10 digits</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label-pink" for="register-email">✉ Email Address</label>
+                        <input type="email" name="email" id="register-email" class="auth-input" placeholder="you@domain.com" required>
+                    </div>
+                    
+                    <div class="form-row-2col">
+                        <div class="form-group">
+                            <label class="form-label-pink" for="register-password">🔑 Password</label>
+                            <div class="auth-input-wrapper">
+                                <input type="password" name="password" id="register-password" class="auth-input" placeholder="Min 3, Max 5 characters" required>
+                                <button type="button" class="password-toggle-eye" id="toggle-reg-pass" onclick="togglePasswordVisibility('register-password', 'toggle-reg-pass')">👁</button>
+                            </div>
+                            <span class="form-subtitle-helper">3-5 characters allowed</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label-pink" for="register-confirm-password">🔑 Confirm Password</label>
+                            <div class="auth-input-wrapper">
+                                <input type="password" name="confirmPassword" id="register-confirm-password" class="auth-input" placeholder="Confirm your password" required>
+                                <button type="button" class="password-toggle-eye" id="toggle-reg-conf-pass" onclick="togglePasswordVisibility('register-confirm-password', 'toggle-reg-conf-pass')">👁</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label-pink" for="register-address">📍 Address</label>
+                        <textarea name="address" id="register-address" class="auth-input" placeholder="Street, City, Country" rows="2" style="resize: none;" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-pink" style="margin-top: 10px;">👤 Create Account</button>
+                </form>
+                
+                <div class="auth-divider">already registered?</div>
+                
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <button type="button" class="btn-outline-pink" onclick="toggleAuthTab('login-member')">➜ Login here</button>
+                    <button type="button" class="btn-outline-pink" onclick="toggleAuthTab('login-librarian')">👤 Admin Login</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. RESET PASSWORD STEP 1 CARD -->
+        <div class="auth-card" id="card-reset-step1" style="display: none;">
+            <div class="auth-header-gradient-indigo">
+                <div class="auth-header-icon">🔑</div>
+                <h2 class="auth-header-title">Reset Password</h2>
+                <h3 class="auth-header-subtitle">Library Management System</h3>
+            </div>
+            <div class="auth-body-content">
+                <div class="reset-steps-bar">
+                    <div class="reset-step-badge active">1</div>
+                    <div class="reset-step-badge">2</div>
+                </div>
+                
+                <div class="reset-criteria-item" style="color: #6366f1; margin-bottom: 24px; font-size: 13px; font-weight: 500; line-height: 1.5;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <span>Enter your email address and we'll send you a link to reset your password.</span>
+                </div>
+                
+                <form id="form-forgot-step1" novalidate>
+                    <div class="form-group">
+                        <label class="form-label-indigo" for="reset-email-input">✉ Email Address</label>
+                        <input type="email" name="email" id="reset-email-input" class="auth-input" placeholder="your-email@library.com" required>
+                    </div>
+                    <button type="submit" class="btn-indigo" style="margin-top: 10px;">🚀 Send Reset Link</button>
+                    <button type="button" class="btn-outline-indigo" onclick="toggleAuthTab('login-member')" style="margin-top: 12px;">⬅ Back to Login</button>
+                </form>
+                
+                <div class="auth-card-footer">
+                    <span>🔒 Secure Process • Protected by SSL</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. RESET PASSWORD STEP 2 CARD -->
+        <div class="auth-card" id="card-reset-step2" style="display: none;">
+            <div class="auth-header-gradient-indigo">
+                <div class="auth-header-icon">🔑</div>
+                <h2 class="auth-header-title">Reset Password</h2>
+                <h3 class="auth-header-subtitle">Library Management System</h3>
+            </div>
+            <div class="auth-body-content">
+                <div class="reset-steps-bar">
+                    <div class="reset-step-badge active">1</div>
+                    <div class="reset-step-badge active">2</div>
+                </div>
+                
+                <div class="reset-criteria-item" style="color: #6366f1; margin-bottom: 16px; font-size: 13px; font-weight: 500; line-height: 1.5;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <span>Create a strong new password for your account.</span>
+                </div>
+
+                <div class="reset-criteria-box">
+                    <div class="reset-criteria-item">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        <span>Between 3 to 5 characters long</span>
+                    </div>
+                    <div class="reset-criteria-item">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        <span>Can contain letters, digits, or symbols</span>
+                    </div>
+                </div>
+                
+                <form id="form-forgot-step2" novalidate>
+                    <input type="hidden" name="userId" id="reset-user-id" value="">
+                    <div class="form-group">
+                        <label class="form-label-indigo" for="reset-new-password">🔑 New Password</label>
+                        <div class="auth-input-wrapper">
+                            <input type="password" name="password" id="reset-new-password" class="auth-input" placeholder="Enter new password" required>
+                            <button type="button" class="password-toggle-eye" id="toggle-reset-new" onclick="togglePasswordVisibility('reset-new-password', 'toggle-reset-new')">👁</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-indigo" for="reset-confirm-password">🔑 Confirm Password</label>
+                        <div class="auth-input-wrapper">
+                            <input type="password" name="confirmPassword" id="reset-confirm-password" class="auth-input" placeholder="Confirm new password" required>
+                            <button type="button" class="password-toggle-eye" id="toggle-reset-conf" onclick="togglePasswordVisibility('reset-confirm-password', 'toggle-reset-conf')">👁</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-indigo" style="margin-top: 10px;">✓ Update Password</button>
+                    <button type="button" class="btn-outline-indigo" onclick="toggleAuthTab('login-member')" style="margin-top: 12px;">⬅ Back to Login</button>
+                </form>
+                
+                <div class="auth-card-footer">
+                    <span>🔒 Secure Process • Protected by SSL</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- DEMO SHORTCUTS helper panel, placed neatly outside/below the active card -->
+        <div class="auth-demo-shortcuts">
+            <h4 class="demo-title">Quick Demo Logins</h4>
+            <div class="demo-buttons-grid">
+                <button type="button" class="btn-demo" id="btn-demo-admin" onclick="fillDemoCredentials('librarian', 'admin123')">🔑 Librarian Admin</button>
+                <button type="button" class="btn-demo" id="btn-demo-member" onclick="fillDemoCredentials('john_doe', 'member123')">👤 Member John</button>
+            </div>
+        </div>
+        </div> <!-- Close auth-right-portal -->
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 2. MAIN APPLICATION CORE INTERFACE          -->
+    <!-- ========================================== -->
+    <div class="app-container hidden" id="main-app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">A</div>
+                <span class="brand-text">Apex Library</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li>
+                    <a class="sidebar-nav-item active" data-tab="dashboard" id="nav-dashboard" onclick="UI.switchTab('dashboard')">
+                        <span>📊</span> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-nav-item" data-tab="catalog" id="nav-catalog" onclick="UI.switchTab('catalog')">
+                        <span>📚</span> Book Catalog
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a class="sidebar-nav-item" data-tab="members" id="nav-members" onclick="UI.switchTab('members')">
+                        <span>👥</span> Member Directory
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-nav-item" data-tab="loans" id="nav-loans" onclick="UI.switchTab('loans')">
+                        <span>🔄</span> Transactions
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-nav-item" data-tab="reservations" id="nav-reservations" onclick="UI.switchTab('reservations')">
+                        <span>⏳</span> Hold Queue
+                    </a>
+                </li>
+            <li>
+    <a class="sidebar-nav-item" data-tab="announcements" id="nav-announcements" onclick="UI.switchTab('announcements')">
+        <span>📢</span> Announcements
+    </a>
+</li>
+<li>
+    <a class="sidebar-nav-item" data-tab="profile" id="nav-profile" onclick="UI.switchTab('profile')">
+        <span>👤</span> My Profile
+    </a>
+</li>
+<li>
+    <a class="sidebar-nav-item logout-item" onclick="App.logout()" style="cursor: pointer;">
+        <span>🚪</span> Logout
+    </a>
+</li>
+</ul>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar-small" id="user-avatar-badge">U</div>
+                <div class="user-details">
+                    <span class="user-name-label" id="user-profile-name">Loading...</span>
+                    <span class="user-role-label" id="user-profile-role">MEMBER</span>
+                </div>
+                <button class="btn btn-sm btn-outline-danger" id="btn-logout" onclick="App.logout()" style="margin-left: auto; background: transparent; border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer; transition: all 0.2s;">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <div class="main-content">
+            
+            <!-- Global Main Header -->
+            <header class="main-header">
+                <div class="header-search">
+                    <button class="mobile-header-toggle" id="btn-sidebar-toggle" onclick="toggleMobileSidebar()">☰</button>
+                    <div>
+                        <h2 class="font-bold" style="font-size: 20px;">Apex Database Management</h2>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <!-- Date Simulation controls -->
+                    <div class="date-simulator">
+                        <label for="settings-simulated-date">Simulated System Date:</label>
+                        <input type="date" id="settings-simulated-date">
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button class="btn btn-secondary btn-sm theme-toggle" id="btn-theme-toggle" onclick="UI.toggleTheme()">🌙 Dark Mode</button>
+                </div>
+            </header>
+
+            <!-- ========================================== -->
+            <!-- TAB PANELS                                 -->
+            <!-- ========================================== -->
+
+            <!-- PANEL A: DASHBOARD -->
+            <main class="tab-panel active" id="panel-dashboard">
+                <div class="page-title-section">
+                    <div>
+                        <h1 class="page-title">Library Overview</h1>
+                        <p class="page-subtitle">Real-time inventory metrics and analytics indicators</p>
+                    </div>
+                </div>
+
+                <!-- Admin Metrics -->
+                <div class="dashboard-grid admin-only">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-blue">📚</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Total Books</span>
+                            <span class="stat-number" id="stat-total-books">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-green">👥</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Registered Members</span>
+                            <span class="stat-number" id="stat-total-members">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-yellow">🔄</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Issued Books</span>
+                            <span class="stat-number" id="stat-issued-books">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-red">⚠</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Overdue Fines</span>
+                            <span class="stat-number" id="stat-overdue-books">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member Dashboard Stats Header -->
+                <div class="dashboard-grid member-only" style="display: none;">
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-blue">📖</div>
+                        <div class="stat-details">
+                            <span class="stat-label">My Borrowed Books</span>
+                            <span class="stat-number" id="member-stat-borrowed">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-red">💰</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Pending Fines</span>
+                            <span class="stat-number" id="member-stat-fines">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon stat-icon-yellow">⏳</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Active Book holds</span>
+                            <span class="stat-number" id="member-stat-reservations">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-grid">
+                    <!-- Genre Breakdown chart -->
+                    <section class="panel-card admin-only">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Genre Stock Distribution</h3>
+                        </div>
+                        <div class="chart-container" id="genre-breakdown-chart">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </section>
+
+                    <!-- Personal Deadlines (Member view) -->
+                    <section class="panel-card member-only" style="display: none;">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Upcoming Loan Return Deadlines</h3>
+                        </div>
+                        <div class="recent-books-container" id="upcoming-deadlines">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </section>
+
+                    <section class="panel-card">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Availability Ratio</h3>
+                        </div>
+                        <div class="circle-progress-wrapper">
+                            <div class="progress-ring">
+                                <svg class="progress-ring-svg" width="150" height="150">
+                                    <circle class="progress-ring-circle-bg" cx="75" cy="75" r="60"></circle>
+                                    <circle class="progress-ring-circle" cx="75" cy="75" r="60"></circle>
+                                </svg>
+                                <div class="progress-text-overlay">
+                                    <div class="progress-percent" id="ratio-percent">0%</div>
+                                    <div class="progress-label">Available</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Recently Added section -->
+                <div class="panel-card w-100">
+                    <div class="panel-header">
+                        <h3 class="panel-title">Recently Added Books</h3>
+                        <button class="btn btn-sm btn-outline-primary" onclick="UI.switchTab('catalog')">View Full Catalog</button>
+                    </div>
+                    <div class="recent-books-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;" id="recent-books-list">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </main>
+
+            <!-- PANEL B: BOOK CATALOG -->
+            <main class="tab-panel" id="panel-catalog">
+                <div class="page-title-section">
+                    <div>
+                        <h1 class="page-title">Book Catalog</h1>
+                        <p class="page-subtitle">Search, filter, check availability, and manage titles</p>
+                    </div>
+                    <button class="btn btn-primary admin-only-inline" id="btn-open-add-book" onclick="UI.openModal('modal-add-book')" style="display: none;">＋ Add New Book</button>
+                </div>
+
+                <!-- Filters -->
+                <div class="catalog-filter-bar">
+                    <div class="filter-group">
+                        <input type="text" id="catalog-search-input" class="form-control-inline" style="width: 260px;" placeholder="Search title, author, ISBN..." oninput="handleCatalogFilterChange()">
+                        
+                        <select id="catalog-genre-select" class="form-control-inline" onchange="handleCatalogFilterChange()">
+                            <option value="All">All Genres</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Thriller">Thriller</option>
+                        </select>
+
+                        <select id="catalog-status-select" class="form-control-inline" onchange="handleCatalogFilterChange()">
+                            <option value="All">All Statuses</option>
+                            <option value="Available">Available Only</option>
+                            <option value="Out of Stock">Out of Stock</option>
+                        </select>
+                    </div>
+                    <div>
+                        <button class="btn btn-secondary btn-sm admin-only-inline" id="btn-export-books" onclick="UI.exportBooksCSV()" style="display: none;">📥 Export Catalog (CSV)</button>
+                    </div>
+                </div>
+
+                <!-- Grid -->
+                <div class="catalog-grid" id="catalog-grid">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Catalog Pagination -->
+                <div class="pagination-container" id="catalog-pagination">
+                    <!-- Paginated buttons -->
+                </div>
+            </main>
+
+            <!-- PANEL C: MEMBER DIRECTORY (Admin Only) -->
+            <main class="tab-panel" id="panel-members">
+                <div class="page-title-section">
+                    <div>
+                        <h1 class="page-title">Member Directory</h1>
+                        <p class="page-subtitle">Track library subscribers, loan limits, and active fines</p>
+                    </div>
+                    <div class="d-flex gap-sm">
+                        <button class="btn btn-secondary" id="btn-export-members-csv" onclick="UI.exportMembersCSV()">📥 Export CSV</button>
+                        <button class="btn btn-secondary" id="btn-export-members-pdf" onclick="UI.printPDF('Apex Library Member Directory', '#members-print-table-wrapper')">🖨️ Print Directory</button>
+                    </div>
+                </div>
+
+                <div class="catalog-filter-bar">
+                    <input type="text" id="member-search-input" class="form-control-inline" style="width: 300px;" placeholder="Search member name or username..." oninput="UI.renderMembers()">
+                </div>
+
+                <div class="table-responsive" id="members-print-table-wrapper">
+                    <table class="custom-table" id="members-directory-table">
+                        <thead>
+                            <tr>
+                                <th>Member ID</th>
+                                <th>Subscriber</th>
+                                <th>Email Address</th>
+                                <th>Join Date</th>
+                                <th>Loans</th>
+                                <th>Fines</th>
+                            </tr>
+                        </thead>
+                        <tbody id="members-table-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Members Pagination -->
+                <div class="pagination-container" id="members-pagination">
+                    <!-- Paginated buttons -->
+                </div>
+            </main>
+
+            <!-- PANEL D: TRANSACTIONS (LOANS) -->
+            <main class="tab-panel" id="panel-loans">
+                <div class="page-title-section">
+                    <div>
+                        <h1 class="page-title">Transaction History</h1>
+                        <p class="page-subtitle">Review active borrowings, return schedules, and pay overdue fines</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="custom-table" id="loans-history-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Book Title</th>
+                                <th>Borrowed By</th>
+                                <th>Issue Date</th>
+                                <th>Due Date</th>
+                                <th>Return Date</th>
+                                <th>Status / Fine</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loans-table-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+
+            <!-- PANEL E: RESERVATIONS (HOLDS) -->
+            <main class="tab-panel" id="panel-reservations">
+                <div class="page-title-section">
+                    <div>
+                        <h1 class="page-title">Book Hold Queue</h1>
+                        <p class="page-subtitle">Track outstanding member holds for out-of-stock titles</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="custom-table" id="reservations-table">
+                        <thead>
+                            <tr>
+                                <th>Hold ID</th>
+                                <th>Book Title</th>
+                                <th>Member Name</th>
+                                <th>Hold Date</th>
+                                <th>Hold Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservations-table-body">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        <main class="tab-panel" id="panel-announcements">
+            <div class="page-title-section">
+                <div>
+                    <h1 class="page-title">Announcements</h1>
+                    <p class="page-subtitle">Latest news and updates from the library</p>
+                </div>
+            </div>
+            <div class="announcements-container" id="announcements-list">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </main>
+        <main class="tab-panel" id="panel-profile">
+            <div class="page-title-section">
+                <div>
+                    <h1 class="page-title">My Profile</h1>
+                    <p class="page-subtitle">Manage your personal info, account settings, and membership card</p>
+                </div>
+            </div>
+
+            <div class="profile-layout-grid" style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
+                <!-- Left Column: Avatar Card -->
+                <div class="panel-card text-center" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px;">
+                    <div class="profile-avatar-container" style="position: relative; width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--primary-light); overflow: hidden; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; background-color: var(--bg-muted);">
+                        <span id="profile-avatar-placeholder" style="font-size: 48px; font-weight: bold; color: var(--primary);">U</span>
+                        <img id="profile-avatar-preview" src="" alt="Avatar" class="hidden" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label for="profile-avatar-input" class="btn btn-sm btn-outline-primary" style="cursor: pointer;">📷 Upload Photo</label>
+                        <input type="file" id="profile-avatar-input" accept="image/*" style="display: none;">
+                    </div>
+
+                    <button class="btn btn-primary w-100" id="btn-print-membership-card" style="margin-top: 10px;">🖨️ Print Membership Card</button>
+                </div>
+
+                <!-- Right Column: Form -->
+                <div class="panel-card" style="padding: 30px;">
+                    <h3 class="panel-title" style="margin-bottom: 20px; font-size: 18px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Account Information</h3>
+                    <form id="form-profile" onsubmit="event.preventDefault();">
+                        <div class="form-group">
+                            <label class="form-label" for="profile-name">Full Name</label>
+                            <input type="text" id="profile-name" class="form-control" placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="profile-email">Email Address</label>
+                            <input type="email" id="profile-email" class="form-control" placeholder="Your Email">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="profile-phone">Phone Number</label>
+                            <input type="text" id="profile-phone" class="form-control" placeholder="Your Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="profile-address">Home Address</label>
+                            <textarea id="profile-address" class="form-control" style="resize: vertical; min-height: 80px;" placeholder="Your Address"></textarea>
+                        </div>
+                        
+                        <div class="d-flex justify-between align-center" style="margin-top: 25px; gap: 15px;">
+                            <button type="button" class="btn btn-outline-secondary" id="btn-change-password">🔒 Change Password</button>
+                            <button type="button" class="btn btn-primary" id="btn-save-profile">💾 Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 3. DIALOG MODAL BOXES                      -->
+    <!-- ========================================== -->
+
+    <!-- Modal A: Add Book -->
+    <div class="modal-overlay" id="modal-add-book">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">＋ Add Book to Catalog</h3>
+                <button class="modal-close" id="btn-close-add-book" onclick="UI.closeModal('modal-add-book')">&times;</button>
+            </div>
+            <form id="form-add-book" novalidate>
+                <div class="modal-body">
+                    <!-- Lookup cover preview box -->
+                    <div class="cover-lookup-container">
+                        <div class="cover-preview-box">
+                            <img src="" alt="Book cover preview" class="cover-preview-img hidden">
+                            <div class="cover-placeholder"><span>📖 Cover Preview</span></div>
+                        </div>
+                        <div style="flex-grow: 1;">
+                            <p class="text-muted" style="font-size: 12px; margin-bottom: 8px;">Enter the title or ISBN first. We will auto-query Google Books API for details and covers as you type and focus out.</p>
+                            <input type="hidden" name="coverUrl">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="add-book-isbn">ISBN Code</label>
+                        <input type="text" name="isbn" id="add-book-isbn" class="form-control" placeholder="10 or 13 digit code" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="add-book-title">Book Title</label>
+                        <input type="text" name="title" id="add-book-title" class="form-control" placeholder="Enter book title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="add-book-author">Author(s)</label>
+                        <input type="text" name="author" id="add-book-author" class="form-control" placeholder="Enter author name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="add-book-genre">Genre / Category</label>
+                        <select name="genre" id="add-book-genre" class="form-control" required>
+                            <option value="">-- Choose Genre --</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Thriller">Thriller</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="add-book-qty">Total Stock Quantity</label>
+                        <input type="number" name="quantity" id="add-book-qty" class="form-control" min="1" placeholder="Minimum 1 copy" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="add-book-desc">Description</label>
+                        <textarea name="description" id="add-book-desc" class="form-control" style="resize: vertical; min-height: 80px;" placeholder="Brief synopsis..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="UI.closeModal('modal-add-book')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-add-book-submit">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal B: Edit Book -->
+    <div class="modal-overlay" id="modal-edit-book">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">✏️ Edit Book Record</h3>
+                <button class="modal-close" id="btn-close-edit-book" onclick="UI.closeModal('modal-edit-book')">&times;</button>
+            </div>
+            <form id="form-edit-book" novalidate>
+                <div class="modal-body">
+                    <div class="cover-lookup-container">
+                        <div class="cover-preview-box">
+                            <img src="" alt="Book cover preview" class="cover-preview-img hidden">
+                            <div class="cover-placeholder"><span>📖 Cover Preview</span></div>
+                        </div>
+                        <div style="flex-grow: 1;">
+                            <p class="text-muted" style="font-size: 12px; margin-bottom: 8px;">Enter the title or ISBN first. We will auto-query Google Books API for details and covers as you type and focus out.</p>
+                            <input type="hidden" name="coverUrl">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="edit-book-isbn">ISBN Code</label>
+                        <input type="text" name="isbn" id="edit-book-isbn" class="form-control" placeholder="10 or 13 digit code" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="edit-book-title">Book Title</label>
+                        <input type="text" name="title" id="edit-book-title" class="form-control" placeholder="Enter book title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="edit-book-author">Author(s)</label>
+                        <input type="text" name="author" id="edit-book-author" class="form-control" placeholder="Enter author name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="edit-book-genre">Genre / Category</label>
+                        <select name="genre" id="edit-book-genre" class="form-control" required>
+                            <option value="">-- Choose Genre --</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Thriller">Thriller</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="edit-book-qty">Total Stock Quantity</label>
+                        <input type="number" name="quantity" id="edit-book-qty" class="form-control" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="edit-book-desc">Description</label>
+                        <textarea name="description" id="edit-book-desc" class="form-control" style="resize: vertical; min-height: 80px;"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="UI.closeModal('modal-edit-book')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-edit-book-submit">Update Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal C: Issue Book -->
+    <div class="modal-overlay" id="modal-issue-book">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">🤝 Issue Book Loan</h3>
+                <button class="modal-close" id="btn-close-issue-book" onclick="UI.closeModal('modal-issue-book')">&times;</button>
+            </div>
+            <form id="form-issue-book" novalidate>
+                <div class="modal-body">
+                    <!-- Target book display panel -->
+                    <div style="background-color: var(--bg-main); border: 1px solid var(--border-color); padding: 16px; border-radius: var(--border-radius-md); margin-bottom: 20px;">
+                        <span class="text-muted" style="font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Book Selection</span>
+                        <h4 id="issue-book-title-label" style="font-size: 16px; margin: 4px 0 2px 0; color: var(--text-main);">Book Title Here</h4>
+                        <span id="issue-book-isbn-label" style="font-family: monospace; font-size: 11px; color: var(--text-muted);">ISBN: 0000000000</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="issue-member-select">Assign to Member</label>
+                        <select name="memberId" id="issue-member-select" class="form-control" required>
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="issue-due-date-input">Due Return Date</label>
+                        <input type="date" name="dueDate" id="issue-due-date-input" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="UI.closeModal('modal-issue-book')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-issue-book-submit">Approve Loan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal D: Pay Overdue Fine -->
+    <div class="modal-overlay" id="modal-pay-fine">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">💰 Clear Overdue Fine</h3>
+                <button class="modal-close" id="btn-close-pay-fine" onclick="UI.closeModal('modal-pay-fine')">&times;</button>
+            </div>
+            <form id="form-pay-fine" novalidate>
+                <div class="modal-body">
+                    <div style="background-color: var(--bg-main); border: 1px solid var(--border-color); padding: 16px; border-radius: var(--border-radius-md); margin-bottom: 20px; text-align: center;">
+                        <span class="text-muted" style="font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Outstanding Fee for</span>
+                        <h4 id="fine-book-title" style="font-size: 16px; margin: 4px 0 10px 0; color: var(--text-main);">Book Title</h4>
+                        <span id="fine-total-amount" class="text-danger font-mono font-bold" style="font-size: 28px;">$0.00</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="fine-payment-input">Payment Amount ($)</label>
+                        <input type="number" step="0.01" name="paymentAmount" id="fine-payment-input" class="form-control" min="0.01" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="UI.closeModal('modal-pay-fine')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-pay-fine-submit">Process Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. EMAIL NOTIFICATION SIMULATOR INBOX DRAWER -->
+    <!-- ========================================== -->
+    <div class="email-drawer" id="email-drawer">
+        <div class="email-drawer-header">
+            <h3 class="font-bold" style="font-size: 18px;">📬 Simulated Inbox Alerts</h3>
+            <button class="modal-close" id="btn-close-emails" onclick="toggleEmailDrawer()">&times;</button>
+        </div>
+        <div class="email-drawer-body" id="simulated-emails-list">
+            <!-- Simulated emails populated here -->
+        </div>
+    </div>
+
+    <!-- Floating Toggle Email Drawer Button -->
+    <button class="floating-email-btn" id="btn-email-inbox-trigger" onclick="toggleEmailDrawer()">
+        📧
+        <span class="email-badge" id="email-badge" style="display: none;">0</span>
+    </button>
+
+    <!-- ========================================== -->
+    <!-- 5. JAVASCRIPT GLOBAL APP HOOKS             -->
+    <!-- ========================================== -->
+    <script>
+        // Tri-tab authentication toggle
+        function toggleAuthTab(type) {
+            // Hide all auth cards
+            const cards = document.querySelectorAll('.auth-card');
+            cards.forEach(card => {
+                card.style.display = 'none';
+                card.classList.remove('active');
+            });
+
+            // Resolve target card ID
+            let targetId = '';
+            if (type === 'login-member') {
+                targetId = 'card-member-login';
+            } else if (type === 'login-librarian') {
+                targetId = 'card-librarian-login';
+            } else if (type === 'register') {
+                targetId = 'card-register-member';
+            } else if (type === 'reset-step1') {
+                targetId = 'card-reset-step1';
+            } else if (type === 'reset-step2') {
+                targetId = 'card-reset-step2';
+            }
+
+            const targetCard = document.getElementById(targetId);
+            if (targetCard) {
+                targetCard.style.display = 'block';
+                targetCard.classList.add('active');
+                
+                // Clear any validator errors on tab switch
+                const form = targetCard.querySelector('form');
+                if (form && window.FormValidator) {
+                    window.FormValidator.resetForm(form);
+                }
+            }
+        }
+
+        // Toggles password field visibility
+        function togglePasswordVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const button = document.getElementById(iconId);
+            if (input && button) {
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    button.textContent = '🙈';
+                } else {
+                    input.type = 'password';
+                    button.textContent = '👁';
+                }
+            }
+        }
+
+        // Fills demo accounts in credentials form and signs in automatically
+        function fillDemoCredentials(user, pass) {
+            let emailInput, passwordInput, emailValue, expectedRole;
+            if (user === 'librarian') {
+                toggleAuthTab('login-librarian');
+                emailInput = document.getElementById('login-lib-email');
+                passwordInput = document.getElementById('login-lib-password');
+                emailValue = 'admin@library.com';
+                expectedRole = 'admin';
+            } else {
+                toggleAuthTab('login-member');
+                emailInput = document.getElementById('login-mem-email');
+                passwordInput = document.getElementById('login-mem-password');
+                emailValue = 'john.doe@email.com';
+                expectedRole = 'member';
+            }
+            
+            if (emailInput && passwordInput) {
+                emailInput.value = emailValue;
+                passwordInput.value = pass;
+                
+                // Trigger input events to remove validation errors if any
+                emailInput.dispatchEvent(new Event('input'));
+                passwordInput.dispatchEvent(new Event('input'));
+                
+                // Auto-login for seamless demo transitions
+                if (window.App && typeof window.App.login === 'function') {
+                    window.App.login(emailValue, pass, expectedRole);
+                }
+            }
+        }
+
+        // Toggles simulated inbox drawer
+        function toggleEmailDrawer() {
+            const drawer = document.getElementById('email-drawer');
+            if (drawer) {
+                drawer.classList.toggle('active');
+            }
+        }
+
+        // Collapsible sidebar for responsive screens
+        function toggleMobileSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            if (sidebar) {
+                sidebar.classList.toggle('mobile-open');
+            }
+        }
+
+        // Search & Filter event coordinator inside Book Catalog
+        function handleCatalogFilterChange() {
+            const searchVal = document.getElementById('catalog-search-input').value;
+            const genreVal = document.getElementById('catalog-genre-select').value;
+            const availabilityVal = document.getElementById('catalog-status-select').value;
+            
+            UI.catalogSearch = searchVal;
+            UI.catalogGenre = genreVal;
+            UI.catalogAvailability = availabilityVal;
+            
+            // Reset page back to 1 on filters modify
+            UI.booksPage = 1;
+            UI.renderCatalog();
+        }
+
+        // Forgot password modal controls
+        function openForgotModal(role) {
+            const modal = document.getElementById('modal-forgot-password');
+            const roleInput = document.getElementById('forgot-role');
+            if (modal && roleInput) {
+                roleInput.value = role;
+                modal.classList.add('active');
+            }
+        }
+
+        // Close forgot password modal
+        function closeForgotModal() {
+            const modal = document.getElementById('modal-forgot-password');
+            if (modal) {
+                modal.classList.remove('active');
+            }
+        }
+    </script>
+
+    <!-- SPA JS Modules references -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="brand-logo">A</div>
+      <span class="footer-title">Apex Library</span>
+    </div>
+    <p class="footer-description">Your neighborhood knowledge hub.</p>
+    <div class="footer-info">
+      <p><strong>Address:</strong> 123 Library St, Cityville</p>
+      <p><strong>Phone:</strong> +1 (555) 123‑4567</p>
+      <p><strong>Email:</strong> info@apexlibrary.com</p>
+    </div>
+    <div class="footer-branches">
+      <h4>Our Branches</h4>
+      <ul>
+        <li>Central - 123 Library St</li>
+        <li>Eastside - 45 East Ave</li>
+        <li>Westside - 78 West Blvd</li>
+      </ul>
+    </div>
+    <div class="footer-hours">
+      <h4>Working Hours</h4>
+      <p>Mon‑Sat: 8AM – 6PM</p>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="whatsapp-link">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.003 5.419 5.422.002 12.079.002c3.223 0 6.256 1.255 8.541 3.536 2.285 2.28 3.54 5.309 3.539 8.532-.003 6.658-5.422 12.077-12.079 12.077-1.982 0-3.922-.497-5.642-1.444L0 24zm6.59-11.666c-.179-.299-.657-.479-1.374-.838-.718-.359-4.243-2.094-4.899-2.333-.656-.24-1.134-.359-1.613.359-.479.717-1.855 2.333-2.273 2.812-.418.479-.838.539-1.556.179-.717-.359-3.03-1.114-5.77-3.557-2.133-1.897-3.57-4.24-3.99-4.957-.417-.717-.045-1.103.314-1.46.323-.32.718-.839 1.077-1.256.36-.418.478-.698.718-1.162.24-.463.119-.877-.06-1.236-.179-.359-1.613-3.89-2.211-5.328-.581-1.4-1.173-1.21-1.613-1.232-.417-.022-.898-.027-1.377-.027-.479 0-1.256.179-1.914.898-.658.717-2.509 2.453-2.509 5.98 0 3.528 2.57 6.936 2.929 7.414.359.479 5.062 7.73 12.263 10.835 1.713.738 3.05 1.18 4.09 1.511 1.72.547 3.284.47 4.52.286 1.378-.205 4.243-1.733 4.841-3.41.597-1.677.597-3.112.418-3.41-.179-.299-.657-.479-1.374-.838z"/></svg>
+      </a>
+      <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="instagram-link">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+      <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="twitter-link">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="facebook-link">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+    </div>
+    <div class="footer-map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019450047199!2d-122.41941528468165!3d37.77492977975951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085808c5e8b45b7%3A0x5f9c8e5e6f0c5f9c!2sSan%20Francisco%20Public%20Library!5e0!3m2!1sen!2sus!4v1618378223357!5m2!1sen!2sus" width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    <div class="footer-copy">
+      &copy; <span id="current-year"></span> Apex Library. All rights reserved.
+    </div>
+  </div>
+</footer>
+    <!-- Forgot Password Modal -->
+    <div class="modal-overlay" id="modal-forgot-password">
+        <div class="modal-content">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--border-color);">
+                <h3 class="modal-title" style="margin: 0; font-family: var(--font-heading); font-weight: 700; color: var(--text-main);">Reset Password</h3>
+                <button class="modal-close" onclick="closeForgotModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</button>
+            </div>
+            <form id="form-forgot-password" style="padding: 20px;" novalidate>
+                <input type="hidden" id="forgot-role" name="role" value="member">
+                <p class="text-muted" style="font-size: 13px; margin-bottom: 20px; line-height: 1.5;">
+                    Enter your email address below. We'll send a password recovery message to your simulated email inbox.
+                </p>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label class="form-label" for="forgot-email" style="font-weight: 600; font-size: 13px; margin-bottom: 8px; display: block; color: var(--text-main);">Email Address</label>
+                    <input type="email" id="forgot-email" class="form-control" placeholder="e.g. your_email@example.com" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background: var(--bg-main); color: var(--text-main);">
+                </div>
+                <button type="submit" class="btn btn-primary w-100" id="btn-forgot-submit" style="width: 100%; padding: 12px; font-weight: 600; border-radius: var(--border-radius-md); border: none; background: var(--primary); color: white; cursor: pointer;">Send Recovery Link</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal E: Admin Two-Factor Authentication Verification -->
+    <div class="modal-overlay" id="modal-admin-2fa">
+        <div class="otp-modal-content">
+            <div class="auth-header-gradient-indigo" style="padding: 24px !important;">
+                <div class="auth-header-icon" style="font-size: 32px;">🔑</div>
+                <h3 class="auth-header-title" style="font-size: 20px;">Two-Factor Authentication</h3>
+                <p style="color: rgba(255,255,255,0.8); font-size: 11px; margin: 4px 0 0 0; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Security Verification Required</p>
+            </div>
+            <div class="auth-body-content" style="padding: 24px !important;">
+                <p class="text-muted" style="font-size: 13px; margin-bottom: 20px; line-height: 1.5; text-align: center;">
+                    A simulated 6-digit OTP security code has been sent to your inbox alerts. Please enter it below to authorize this session.
+                </p>
+                <form id="form-admin-2fa" novalidate>
+                    <div class="otp-inputs-wrapper">
+                        <input type="text" class="otp-digit-input" maxlength="1" data-index="0" required>
+                        <input type="text" class="otp-digit-input" maxlength="1" data-index="1" required>
+                        <input type="text" class="otp-digit-input" maxlength="1" data-index="2" required>
+                        <input type="text" class="otp-digit-input" maxlength="1" data-index="3" required>
+                        <input type="text" class="otp-digit-input" maxlength="1" data-index="4" required>
+                        <input type="text" class="otp-digit-input" maxlength="1" data-index="5" required>
+                    </div>
+                    <input type="hidden" name="otpCode" id="otp-combined-value" value="">
+                    <button type="submit" class="btn-indigo" id="btn-submit-2fa">✓ Verify & Authenticate</button>
+                    <button type="button" class="btn-outline-indigo" onclick="UI.closeModal('modal-admin-2fa')" style="margin-top: 12px;">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anime.js for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <!-- Professional feature scripts -->
+    <script src="js/session.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/payments.js"></script>
+    <script src="js/renewals.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/reviews.js"></script>
+    <script src="js/membershipCard.js"></script>
+    <script src="js/announcements.js"></script>
+    <script src="js/animations.js"></script>
+</body>
+</html>
